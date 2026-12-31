@@ -1,3 +1,18 @@
+# Capputeeno
+
+Loja virtual em microsserviços, feita para estudar Kafka e a integração com o Mercado Pago. Projeto em andamento: o checklist abaixo mostra o que falta.
+
+## Tecnologias
+
+Java 21, Spring Boot 4, Spring Cloud (Eureka e Gateway), Kafka, PostgreSQL, Redis, Mercado Pago e Twilio.
+
+## Como rodar
+
+1. Suba o Kafka na raiz: `docker compose up -d`
+2. Suba o banco do serviço que vai usar, dentro de `auth` ou `product`: `docker compose up -d`. Os dois usam a porta 5432, então rode um por vez.
+3. Defina as variáveis de ambiente de cada serviço, listadas no `application.properties` dele.
+4. Inicie primeiro o `server` e depois os outros, cada um na sua pasta: `./mvnw spring-boot:run`
+
 ## Arquitetura de solução
 
 <img width="3289" height="1867" alt="Sem título-2025-10-31-1025" src="https://github.com/user-attachments/assets/aab86e27-ac35-49ba-8b56-0d03a971ae91" />
